@@ -39,7 +39,7 @@ This keeps the algorithm code identical to a normal implementation while making 
 Requires Python 3.8 or newer. tkinter is included with Python on Windows and macOS. On Linux run `sudo apt install python3-tk`.
 
 ```
-git clone https://github.com/<your-username>/sorting-visualizer.git
+git clone https://github.com/th0masKo/sorting-visualizer.git
 cd sorting-visualizer
 python visualizer.py
 python benchmark.py
@@ -67,19 +67,19 @@ Random input, n = 1000:
 
 | Algorithm | Comparisons | Writes | Time (ms) |
 |---|---|---|---|
-| Bubble | <value> | <value> | <value> |
-| Insertion | <value> | <value> | <value> |
-| Selection | 499500 | <value> | <value> |
-| Merge | <value> | <value> | <value> |
-| Quick | <value> | <value> | <value> |
-| Heap | <value> | <value> | <value> |
+| Bubble | 499485 | 253728 | 74.16 |
+| Insertion | 254723 | 253728 | 54.56 |
+| Selection | 499500 | 996 | 33.88 |
+| Merge | 8708 | 9976 | 4.18 |
+| Quick | 10954 | 6084 | 2.75 |
+| Heap | 16871 | 9088 | 2.64 |
 
 Observations from the full results in `benchmark_results.csv`:
 
 - Selection sort always makes exactly n(n-1)/2 comparisons, whatever the input.
 - Bubble and insertion sort on already sorted input make n-1 comparisons and no writes.
-- Insertion sort on nearly sorted input is far cheaper than on random input: <your numbers>.
-- <one more observation you found in your own output>
+- Insertion sort on nearly sorted input is far cheaper than on random input: for n = 500, nearly sorted takes 8,848 comparisons, 8,351 writes, and 1.84ms versus 63,909 comparisons, 63,413 writes, and 12.21ms random input.
+- On random input, O(n log n) algorithms scale much better than O(n^2) algorithms—at n = 1000, Heap Sort (2.64 ms), Quick Sort (2.75 ms), and Merge Sort (4.18 ms) are all dramatically faster than Selection Sort (33.88 ms), Insertion Sort (54.56 ms), and Bubble Sort (74.16 ms).
 
 ## Limitations
 
