@@ -19,6 +19,10 @@ class App:
         self.ready = False
         self.data = []
         self.colors = {}
+        self.gen = None
+        self.running = False
+        self.finished = False
+        self.after_id = None
         root.title("Sorting Algorithm Visualizer")
         root.geometry("1000x620")
         root.minsize(700, 450)
@@ -47,18 +51,27 @@ class App:
         bar.pack(side="top", fill="x")
 
         ttk.Label(bar, text="Algorithm").pack(side="left", padx=(0, 6))
-        self.algo = ttk.Combobox(bar, values=list(ALGORITHMS), state="readonly", width=16)
+        self.algo = ttk.Combobox(bar, values=list(ALGORITHMS), state="readonly", width=14)
         self.algo.current(0)
-        self.algo.pack(side="left", padx=(0, 20))
+        self.algo.bind("<<ComboboxSelected>>", lambda event: self.generate())
+        self.algo.pack(side="left", padx=(0, 16))
 
         ttk.Label(bar, text="Size").pack(side="left", padx=(0, 6))
         self.size = tk.DoubleVar(value=60)
         ttk.Scale(bar, from_=10, to=200, variable=self.size, orient="horizontal",
-                  length=180, command=self.on_size_change).pack(side="left")
+                  length=110, command=self.on_size_change).pack(side="left")
         self.size_label = ttk.Label(bar, text="60", width=4)
-        self.size_label.pack(side="left", padx=(6, 20))
+        self.size_label.pack(side="left", padx=(6, 16))
 
-        ttk.Button(bar, text="Generate", command=self.generate).pack(side="left")
+        ttk.Button(bar, text="Generate", command=self.generate).pack(side="left", padx=(0, 16))
+        ttk.Button(bar, text="Start", command=self.start).pack(side="left", padx=(0, 6))
+        ttk.Button(bar, text="Pause", command=self.pause).pack(side="left", padx=(0, 6))
+        ttk.Button(bar, text="Step", command=self.step_once).pack(side="left", padx=(0, 16))
+
+        ttk.Label(bar, text="Speed").pack(side="left", padx=(0, 6))
+        self.speed = tk.DoubleVar(value=50)
+        ttk.Scale(bar, from_=1, to=100, variable=self.speed, orient="horizontal",
+                  length=100).pack(side="left")
 
     def build_canvas(self):
         self.canvas = tk.Canvas(self.root, bg=BG, highlightthickness=0)
@@ -71,10 +84,77 @@ class App:
             self.generate()
 
     def generate(self):
+        self.reset_run()
         n = int(self.size.get())
         self.data = list(range(1, n + 1))
         random.shuffle(self.data)
+        self.draw()
+
+    def pause(self):
+        self.running = False
+        if self.after_id is not None:
+            self.root.after_cancel(self.after_id)
+            self.after_id = None
+
+    def reset_run(self):
+        self.pause()
+        self.gen = None
+        self.finished = False
         self.colors = {}
+
+    def prepare(self):
+        if self.finished:
+            self.generate()
+        if self.gen is None:
+            self.gen = ALGORITHMS[self.algo.get()](self.data)
+
+    def start(self):
+        if self.running:
+            return
+        self.prepare()
+        self.running = True
+        self.tick()
+
+    def step_once(self):
+        if self.running:
+            return
+        self.prepare()
+        if self.advance():
+            self.draw()
+
+    def tick(self):
+        if not self.running:
+            return
+        batch = 1 + int(self.speed.get()) // 25
+        for _ in range(batch):
+            if not self.advance():
+                return
+        self.draw()
+        delay = max(4, int(400 / self.speed.get()))
+        self.after_id = self.root.after(delay, self.tick)
+
+    def advance(self):
+        try:
+            kind, i, j = next(self.gen)
+        except StopIteration:
+            kind, i, j = "done", None, None
+        if kind == "done":
+            self.finish()
+            return False
+        if kind == "compare":
+            self.colors = {i: COMPARE, j: COMPARE}
+        elif kind == "swap":
+            self.colors = {i: SWAP, j: SWAP}
+        else:
+            self.colors = {i: SWAP}
+        return True
+
+    def finish(self):
+        self.running = False
+        self.after_id = None
+        self.gen = None
+        self.finished = True
+        self.colors = {k: SORTED for k in range(len(self.data))}
         self.draw()
 
     def draw(self):
