@@ -1,8 +1,9 @@
 import random
+import time
 import tkinter as tk
 from tkinter import ttk
 
-from algorithms import ALGORITHMS
+from algorithms import ALGORITHMS, INFO
 
 BG = "#0d1117"
 PANEL = "#161b22"
@@ -23,12 +24,17 @@ class App:
         self.running = False
         self.finished = False
         self.after_id = None
+        self.compares = 0
+        self.writes = 0
+        self.elapsed = 0.0
+        self.t0 = None
         root.title("Sorting Algorithm Visualizer")
         root.geometry("1000x620")
         root.minsize(700, 450)
         root.configure(bg=BG)
         self.build_styles()
         self.build_controls()
+        self.build_stats()
         self.build_canvas()
         self.ready = True
         self.generate()
@@ -91,6 +97,9 @@ class App:
         self.draw()
 
     def pause(self):
+        if self.running and self.t0 is not None:
+            self.elapsed += time.perf_counter() - self.t0
+            self.t0 = None
         self.running = False
         if self.after_id is not None:
             self.root.after_cancel(self.after_id)
@@ -101,6 +110,10 @@ class App:
         self.gen = None
         self.finished = False
         self.colors = {}
+        self.compares = 0
+        self.writes = 0
+        self.elapsed = 0.0
+        self.t0 = None
 
     def prepare(self):
         if self.finished:
@@ -113,6 +126,7 @@ class App:
             return
         self.prepare()
         self.running = True
+        self.t0 = time.perf_counter()
         self.tick()
 
     def step_once(self):
@@ -142,20 +156,42 @@ class App:
             self.finish()
             return False
         if kind == "compare":
+            self.compares += 1
             self.colors = {i: COMPARE, j: COMPARE}
         elif kind == "swap":
+            self.writes += 1
             self.colors = {i: SWAP, j: SWAP}
         else:
+            self.writes += 1
             self.colors = {i: SWAP}
         return True
 
     def finish(self):
-        self.running = False
-        self.after_id = None
+        self.pause()
         self.gen = None
         self.finished = True
         self.colors = {k: SORTED for k in range(len(self.data))}
         self.draw()
+    
+    def build_stats(self):
+        panel = ttk.Frame(self.root, padding=10)
+        panel.pack(side="bottom", fill="x")
+        self.stats_var = tk.StringVar()
+        self.info_var = tk.StringVar()
+        ttk.Label(panel, textvariable=self.stats_var, font=("Consolas", 11)).pack(side="top", anchor="w")
+        ttk.Label(panel, textvariable=self.info_var, font=("Consolas", 11)).pack(side="top", anchor="w", pady=(4, 0))
+
+    def refresh_stats(self):
+        t = self.elapsed
+        if self.running and self.t0 is not None:
+            t += time.perf_counter() - self.t0
+        self.stats_var.set(
+            f"Comparisons: {self.compares:<8} Swaps/Writes: {self.writes:<8} Time: {t:6.2f}s"
+        )
+        best, avg, worst, space, stable = INFO[self.algo.get()]
+        self.info_var.set(
+            f"Best {best} | Average {avg} | Worst {worst} | Space {space} | Stable: {stable}"
+        )
 
     def draw(self):
         self.canvas.delete("all")
@@ -172,8 +208,8 @@ class App:
             x0 = i * slot + gap
             x1 = (i + 1) * slot - gap
             bar_h = (value / biggest) * (h - margin)
-            self.canvas.create_rectangle(x0, h - bar_h, x1, h,
-                                         fill=self.colors.get(i, BAR), outline="")
+            self.canvas.create_rectangle(x0, h - bar_h, x1, h, fill=self.colors.get(i, BAR), outline="")
+            self.refresh_stats()
 
 
 def main():

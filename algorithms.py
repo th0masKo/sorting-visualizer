@@ -40,7 +40,7 @@ def selection_sort(a):
             yield ("swap", i, m)
     yield ("done", None, None)
     
-    def merge_sort(a):
+def merge_sort(a):
     yield from _merge_sort(a, 0, len(a) - 1)
     yield ("done", None, None)
 
@@ -130,7 +130,7 @@ def _sift_down(a, root, size):
                 child += 1
         yield ("compare", root, child)
         if a[root] >= a[child]:
-            return
+            return  
         a[root], a[child] = a[child], a[root]
         yield ("swap", root, child)
         root = child
@@ -143,4 +143,13 @@ ALGORITHMS = {
     "Merge Sort": merge_sort,
     "Quick Sort": quick_sort,
     "Heap Sort": heap_sort,
+}
+
+INFO = {
+    "Bubble Sort": ("O(n)", "O(n²)", "O(n²)", "O(1)", "Yes"),
+    "Insertion Sort": ("O(n)", "O(n²)", "O(n²)", "O(1)", "Yes"),
+    "Selection Sort": ("O(n²)", "O(n²)", "O(n²)", "O(1)", "No"),
+    "Merge Sort": ("O(n log n)", "O(n log n)", "O(n log n)", "O(n)", "Yes"),
+    "Quick Sort": ("O(n log n)", "O(n log n)", "O(n²)", "O(log n)", "No"),
+    "Heap Sort": ("O(n log n)", "O(n log n)", "O(n log n)", "O(1)", "No"),
 }
