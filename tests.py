@@ -19,8 +19,10 @@ class TestSorts(unittest.TestCase):
                 self.assertEqual(events[-1], ("done", None, None))
                 n = len(data)
                 for kind, i, j in events[:-1]:
-                    self.assertIn(kind, ("compare", "swap"))
-                    self.assertTrue(0 <= i < n and 0 <= j < n)
+                    self.assertIn(kind, ("compare", "swap", "overwrite"))
+                    self.assertTrue(0 <= i < n)
+                    if kind != "overwrite":
+                        self.assertTrue(0 <= j < n)
 
     def test_empty(self):
         self.check_all([])
@@ -52,6 +54,10 @@ class TestSorts(unittest.TestCase):
         for _ in range(200):
             n = rng.randint(0, 60)
             self.check_all([rng.randint(-100, 100) for _ in range(n)])
+
+    def test_larger_random(self):
+        rng = random.Random(2)
+        self.check_all([rng.randint(0, 1000) for _ in range(400)])
 
 
 if __name__ == "__main__":
