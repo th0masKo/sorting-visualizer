@@ -1,0 +1,91 @@
+pattern,n,algorithm,comparisons,writes,time_ms
+Random,100,Bubble Sort,4905,2629,0.55
+Random,100,Insertion Sort,2724,2629,0.69
+Random,100,Selection Sort,4950,91,0.28
+Random,100,Merge Sort,534,672,0.23
+Random,100,Quick Sort,601,371,0.13
+Random,100,Heap Sort,1026,583,0.14
+Random,500,Bubble Sort,124155,63413,19.22
+Random,500,Insertion Sort,63909,63413,12.21
+Random,500,Selection Sort,124750,491,8.45
+Random,500,Merge Sort,3829,4488,1.71
+Random,500,Quick Sort,4860,2427,1.08
+Random,500,Heap Sort,7457,4055,1.01
+Random,1000,Bubble Sort,499485,253728,74.16
+Random,1000,Insertion Sort,254723,253728,54.56
+Random,1000,Selection Sort,499500,996,33.88
+Random,1000,Merge Sort,8708,9976,4.18
+Random,1000,Quick Sort,10954,6084,2.75
+Random,1000,Heap Sort,16871,9088,2.64
+Sorted,100,Bubble Sort,99,0,0.01
+Sorted,100,Insertion Sort,99,0,0.01
+Sorted,100,Selection Sort,4950,0,0.29
+Sorted,100,Merge Sort,356,672,0.22
+Sorted,100,Quick Sort,480,126,0.09
+Sorted,100,Heap Sort,1081,640,0.16
+Sorted,500,Bubble Sort,499,0,0.04
+Sorted,500,Insertion Sort,499,0,0.05
+Sorted,500,Selection Sort,124750,0,8.36
+Sorted,500,Merge Sort,2272,4488,1.5
+Sorted,500,Quick Sort,3498,510,0.6
+Sorted,500,Heap Sort,7756,4354,1.39
+Sorted,1000,Bubble Sort,999,0,0.2
+Sorted,1000,Insertion Sort,999,0,0.24
+Sorted,1000,Selection Sort,499500,0,34.11
+Sorted,1000,Merge Sort,5044,9976,3.46
+Sorted,1000,Quick Sort,7987,1022,1.4
+Sorted,1000,Heap Sort,17583,9708,2.8
+Reversed,100,Bubble Sort,4950,4950,0.76
+Reversed,100,Insertion Sort,4950,4950,0.8
+Reversed,100,Selection Sort,4950,50,0.31
+Reversed,100,Merge Sort,316,672,0.23
+Reversed,100,Quick Sort,514,302,0.12
+Reversed,100,Heap Sort,944,516,0.15
+Reversed,500,Bubble Sort,124750,124750,21.32
+Reversed,500,Insertion Sort,124750,124750,20.94
+Reversed,500,Selection Sort,124750,250,8.83
+Reversed,500,Merge Sort,2216,4488,1.57
+Reversed,500,Quick Sort,3696,2104,1.05
+Reversed,500,Heap Sort,7010,3676,1.04
+Reversed,1000,Bubble Sort,499500,499500,97.27
+Reversed,1000,Insertion Sort,499500,499500,113.45
+Reversed,1000,Selection Sort,499500,500,37.77
+Reversed,1000,Merge Sort,4932,9976,4.52
+Reversed,1000,Quick Sort,8406,4724,2.1
+Reversed,1000,Heap Sort,15965,8316,2.53
+Nearly sorted,100,Bubble Sort,4320,417,0.35
+Nearly sorted,100,Insertion Sort,516,417,0.08
+Nearly sorted,100,Selection Sort,4950,5,0.61
+Nearly sorted,100,Merge Sort,451,672,0.45
+Nearly sorted,100,Quick Sort,509,189,0.2
+Nearly sorted,100,Heap Sort,1082,631,0.34
+Nearly sorted,500,Bubble Sort,124084,8351,10.39
+Nearly sorted,500,Insertion Sort,8848,8351,1.84
+Nearly sorted,500,Selection Sort,124750,25,8.75
+Nearly sorted,500,Merge Sort,3310,4488,1.81
+Nearly sorted,500,Quick Sort,4128,1563,0.92
+Nearly sorted,500,Heap Sort,7707,4317,1.26
+Nearly sorted,1000,Bubble Sort,490047,29178,48.19
+Nearly sorted,1000,Insertion Sort,30177,29178,6.99
+Nearly sorted,1000,Selection Sort,499500,50,35.0
+Nearly sorted,1000,Merge Sort,7823,9976,3.81
+Nearly sorted,1000,Quick Sort,9627,3714,2.07
+Nearly sorted,1000,Heap Sort,17478,9644,2.91
+Few unique,100,Bubble Sort,4572,1859,0.55
+Few unique,100,Insertion Sort,1958,1859,0.42
+Few unique,100,Selection Sort,4950,82,0.39
+Few unique,100,Merge Sort,536,672,0.41
+Few unique,100,Quick Sort,806,366,0.36
+Few unique,100,Heap Sort,967,521,0.21
+Few unique,500,Bubble Sort,123265,56444,18.76
+Few unique,500,Insertion Sort,56941,56444,14.11
+Few unique,500,Selection Sort,124750,449,9.55
+Few unique,500,Merge Sort,3747,4488,1.95
+Few unique,500,Quick Sort,14792,1922,9.15
+Few unique,500,Heap Sort,6980,3692,1.96
+Few unique,1000,Bubble Sort,493722,226818,82.41
+Few unique,1000,Insertion Sort,227816,226818,67.25
+Few unique,1000,Selection Sort,499500,896,35.46
+Few unique,1000,Merge Sort,8515,9976,4.3
+Few unique,1000,Quick Sort,54556,4657,26.52
+Few unique,1000,Heap Sort,15785,8284,2.24
